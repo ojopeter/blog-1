@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+{% block title %}{{post.title}}{% endblock title %}
+{% block content %}
+    <div class="item">
+        <h2 class="title">{{post.title}}</h2>
+        <p>{{post.body}}</p>
+        <p>by {{post.author}}</p>
+    </div>
+    <div class="back">
+        <a href="{% url "blog:blog_home" %}" class="home">home</a>
+    </div>
+{% endblock content %}
