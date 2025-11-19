@@ -3,11 +3,20 @@
 
 {% block content %}
     <div class="container">
+        <ul>
         {% for post in posts %}
-            <a href="{{post.get_absolute_url}}" class="blog_link">
+            <li>
+                <a href="{{post.get_absolute_url}}" class="blog_link ">
                 {{post.title}}
-            </a>
-            <p>by {{post.author}}</p>
+            </a> - 
+            <span class="text-muted mb-0">by {{post.author}}</span> - 
+             <a href="{% url 'blog:blog_update' post.slug %}" class="btn btn-sm btn-outline-primary">
+                    ✏️ Edit
+                </a>
+                <a href="{% url 'blog:blog_delete' post.slug %}" class="btn btn-sm btn-outline-danger">
+                    delete
+                </a>
+            </li>
         {% endfor %}
     </div>
 {% endblock content %}

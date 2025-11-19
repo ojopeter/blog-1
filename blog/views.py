@@ -1,10 +1,37 @@
 from django.shortcuts import render, get_object_or_404
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from .models import Post
+from .forms import PostForm, UpdateForm
+from django.urls import reverse_lazy,reverse
 # Create your views here.
-def home(request):
-    posts = Post.published.all()
-    return render(request, 'blog/home.html',{'posts':posts})
+class HomeView(ListView):
+    model = Post
+    template_name = 'blog/home.html'
+    context_object_name = 'posts'
+    
+    def get_queryset(self):
+        return Post.published.all()
 
-def detail(request, id):
-    post =get_object_or_404(Post, id=id, status=Post.Status.PUBLISHED)
-    return render(request, 'blog/detail.html',{'post':post})
+class ArticleDetailView(DetailView):
+    model = Post
+    template_name = 'blog/detail.html'
+    # context_object_name = 'post'
+
+class PostCreateView(CreateView):
+    model = Post
+    form_class = PostForm
+    template_name = 'blog/add.html'
+    def get_success_url(self):
+        return reverse('blog:blog_home')
+
+class PostUpdateView(UpdateView):
+    model = Post
+    form_class = UpdateForm
+    template_name = 'blog/update.html'
+
+class PostDeleteView(DeleteView):
+    model = Post
+    template_name = 'blog/delete.html'
+    success_url = reverse_lazy('blog:blog_home')
+    
+    

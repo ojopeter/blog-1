@@ -1,8 +1,11 @@
 from django.urls import path
-from . import views
+from .views import HomeView, ArticleDetailView, PostCreateView, PostUpdateView, PostDeleteView
 
 app_name = 'blog'
 urlpatterns = [
-    path('',views.home, name='blog_home'),
-    path('/<int:id>', views.detail, name="blog_detail")
+    path('',HomeView.as_view(), name='blog_home'),
+    path('article/<slug:slug>', ArticleDetailView.as_view(), name="blog_detail"),
+    path('create/', PostCreateView.as_view(), name="blog_create"),
+    path('update/edit/<slug:slug>', PostUpdateView.as_view(), name="blog_update"),
+    path('delete/<slug:slug>', PostDeleteView.as_view(), name="blog_delete")
 ]

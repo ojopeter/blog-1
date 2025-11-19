@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}Delete Post{% endblock title %}
+{% block content %}
+   <div class="container mt4">
+    <h1 class="mb-3 text-danger">Delete Post</h1>
+    <p>Are you sure you want to permanently delete this post?</p>
+    <h3 class="text-warning">{{object.title}}</h3>
+    <form action="#" method="post">
+        {% csrf_token %}
+        <a class="btn btn-danger">Yes, Delete</a>
+        <a href="{% url "blog:blog_home" %}" class="btn btn-secondary">Cancel</a>
+    </form>
+   </div>
+{% endblock content %}

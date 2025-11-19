@@ -7,6 +7,12 @@
         <p>by {{post.author}}</p>
     </div>
     <div class="back">
-        <a href="{% url "blog:blog_home" %}" class="home">home</a>
+        <a href="{% url "blog:blog_home" %}" class="home btn btn-secondary">home</a>
+        <a href="{% url 'blog:blog_update' post.slug %}" class="btn btn-sm btn-outline-primary">
+                    ✏️ Edit
+        </a>
+        <a href="{% url 'blog:blog_delete' post.slug %}" class="btn btn-sm btn-outline-danger">
+                     Delete
+                </a>
     </div>
 {% endblock content %}

@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+{% block title %}Update Post{% endblock title %}
+{% block content %}
+    <h1>Update Post...</h1>
+    <div class="form-group">
+        <form action="#" method="post"  class="form">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{form.title.label_tag}}
+            {{form.title}}
+        </div>
+        <div class="mb-3">
+            {{form.body.label_taf}}
+            {{form.body}}
+        </div>
+        <div class="mb-3">
+            {{form.author.label_tag}}
+            {{form.author}}
+        </div>
+        <div class="mb-3">
+            {{form.status.label_tag}}
+            {{form.status}}
+        </div>
+        <button class="btn btn-secondary">Update</button>
+    </form>
+    </div>
+{% endblock content %}
